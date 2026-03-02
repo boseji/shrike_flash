@@ -1,21 +1,21 @@
 /**
  * @file    ShrikeFlash.cpp
  * @brief   Implementation file for Shrike Flash library
- * 
+ *
  * MIT License
- * 
+ *
  * Copyright (c) 2025 Vicharak Computers Pvt. Ltd.
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- * 
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -23,7 +23,7 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
- * 
+ *
  * @author  Vicharak Computers Pvt. Ltd
  * @date    2025
  */
@@ -31,9 +31,8 @@
 #include "ShrikeFlash.h"
 
 // Constructor
-ShrikeFlash::ShrikeFlash(uint8_t en_pin, uint8_t pwr_pin, 
-                         uint8_t ss_pin, uint8_t sck_pin, 
-                         uint8_t mosi_pin, uint8_t miso_pin) {
+ShrikeFlash::ShrikeFlash(uint8_t en_pin, uint8_t pwr_pin, uint8_t ss_pin,
+                         uint8_t sck_pin, uint8_t mosi_pin, uint8_t miso_pin) {
   _en_pin = en_pin;
   _pwr_pin = pwr_pin;
   _ss_pin = ss_pin;
@@ -79,7 +78,7 @@ bool ShrikeFlash::begin(uint32_t spi_speed) {
 }
 
 // Flash FPGA
-bool ShrikeFlash::flash(const char* filename, uint32_t word_size) {
+bool ShrikeFlash::flash(const char *filename, uint32_t word_size) {
   reset();
 
   Serial.println("[ShrikeFlash] Starting FPGA flash...");
@@ -112,7 +111,7 @@ bool ShrikeFlash::flash(const char* filename, uint32_t word_size) {
 
   unsigned long startTime = millis();
 
-  uint8_t* buffer = new uint8_t[word_size];
+  uint8_t *buffer = new uint8_t[word_size];
   size_t bytesRead;
   size_t totalSent = 0;
 
@@ -122,7 +121,9 @@ bool ShrikeFlash::flash(const char* filename, uint32_t word_size) {
   }
 
   _last_flash_time = millis() - startTime;
-  _transfer_rate = (_last_flash_time > 0) ? (totalSent * 1000.0 / _last_flash_time / 1024.0) : 0;
+  _transfer_rate = (_last_flash_time > 0)
+                       ? (totalSent * 1000.0 / _last_flash_time / 1024.0)
+                       : 0;
 
   delete[] buffer;
   SPI.endTransaction();
@@ -154,13 +155,9 @@ void ShrikeFlash::reset() {
 }
 
 // Timing & Stats
-unsigned long ShrikeFlash::getLastFlashTime() {
-  return _last_flash_time;
-}
+unsigned long ShrikeFlash::getLastFlashTime() { return _last_flash_time; }
 
-float ShrikeFlash::getTransferRate() {
-  return _transfer_rate;
-}
+float ShrikeFlash::getTransferRate() { return _transfer_rate; }
 
 void ShrikeFlash::printStats() {
   Serial.println("\n[ShrikeFlash] === Flash Statistics ===");
@@ -174,11 +171,11 @@ void ShrikeFlash::printStats() {
 }
 
 // File Management
-bool ShrikeFlash::fileExists(const char* filename) {
+bool ShrikeFlash::fileExists(const char *filename) {
   return LittleFS.exists(filename);
 }
 
-size_t ShrikeFlash::getFileSize(const char* filename) {
+size_t ShrikeFlash::getFileSize(const char *filename) {
   if (!LittleFS.exists(filename)) {
     return 0;
   }
@@ -219,7 +216,7 @@ void ShrikeFlash::listFiles() {
   Serial.println("===========================\n");
 }
 
-bool ShrikeFlash::deleteFile(const char* filename) {
+bool ShrikeFlash::deleteFile(const char *filename) {
   if (!LittleFS.exists(filename)) {
     Serial.print("[ShrikeFlash] ERROR: File not found: ");
     Serial.println(filename);

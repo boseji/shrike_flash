@@ -20,7 +20,8 @@ void setup() {
 
   if (!fpga.begin()) {
     Serial.println("Failed to initialize ShrikeFlash!");
-    while (1);
+    while (1)
+      ;
   }
 
   // Print filesystem info
@@ -30,7 +31,7 @@ void setup() {
   fpga.listFiles();
 
   // Check if a file exists
-  const char* filename = "/led_blink.bin";
+  const char *filename = "/led_blink.bin";
   if (fpga.fileExists(filename)) {
     Serial.print("File ");
     Serial.print(filename);
@@ -44,7 +45,7 @@ void setup() {
   }
 
   // Delete an old test file
-  const char* testfile = "/old_bitstream.bin";
+  const char *testfile = "/old_bitstream.bin";
   if (fpga.fileExists(testfile)) {
     Serial.println("Deleting old bitstream...");
     fpga.deleteFile(testfile);
@@ -56,4 +57,3 @@ void setup() {
 void loop() {
   // Nothing here — all operations done in setup
 }
-
