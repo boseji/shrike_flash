@@ -305,6 +305,14 @@ Install from Board Manager:
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+## Developer Note
+
+Please perform formatting before committing the code.
+
+```sh
+clang-format -i src/*.* examples/**/*.ino
+```
+
 ## License
 
 This project is licensed under the MIT License – see the [LICENSE](./LICENSE)
