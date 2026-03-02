@@ -1,3 +1,14 @@
+/**
+ * shrike_flash.ino - Example for Loading the LED Blink Bit stream
+ *
+ * MIT License
+ * © 2025 Vicharak Computers Pvt. Ltd.
+ *
+ * Permission is granted to use, copy, modify, and distribute this software.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+ *
+ */
+
 #include "ShrikeFlash.h"
 
 ShrikeFlash shrike;
