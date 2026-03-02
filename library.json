@@ -1,0 +1,45 @@
+{
+  "name": "Shrike Flash Library",
+  "version": "1.0.1",
+  "description": "FPGA flashing library for shrike",
+  "keywords": [
+    "RP2040",
+    "Arduino",
+    "RaspberryPi",
+    "Pico",
+    "embedded",
+    "FPGA",
+    "BitStream"
+  ],
+  "authors": [
+    {
+      "name": "Vicharak",
+      "email": "deepak.sharda@vicharak.in",
+      "url": "https://vicharak.in",
+      "maintainer": true
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vicharak-in/shrike_flash"
+  },
+  "homepage": "https://vicharak-in.github.io/shrike/",
+  "export": {
+    "include": [
+      "src/*.h"
+    ],
+    "exclude": [
+      "extras",
+      "docs"
+    ]
+  },
+  "dependencies": [],
+  "license": "MIT",
+  "frameworks": [
+    "arduino"
+  ],
+  "platforms": [
+    "raspberrypi"
+  ],
+  "examples": "examples/*/*/*.ino"
+}
